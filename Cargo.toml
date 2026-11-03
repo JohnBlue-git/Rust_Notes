@@ -1,0 +1,10 @@
+[workspace]
+resolver = "2"
+members = ["ch00_pipeline_smoke_test", "ch01_syntax_basics", "ch02_build_and_packaging", "ch03_stdlib_collections", "ch04_concurrency", "ch05_networking", "ch06_ffi"]
+
+# Profiles are workspace-wide, not per-member — a member crate's own
+# [profile.*] table is silently ignored (with a warning) once it joins a
+# workspace. See ch02_build_and_packaging's README for the CMake analogy.
+[profile.release]
+opt-level = 3
+lto = true

@@ -1,0 +1,30 @@
+# 02 — ch01_syntax_basics: core syntax
+
+**What to build:** The first topic crate — a C++→Rust mapping-table README paired with tested example code covering the core syntax topics a C++ engineer needs first.
+
+**Blocked by:** 01
+
+**Status:** ready-for-agent
+
+- [x] `ch01_syntax_basics` crate added to the workspace members
+- [x] README contains C++→Rust mapping tables for: variables/types and default immutability, ownership/move/borrow ("copy or reference"), operators, console I/O, file I/O, control flow (`if`/`else`, `match` for `switch`, `loop`/`while`/`for`), `enum`/`struct`+`impl`/`mod` (with a note that Rust has no class inheritance — traits and composition instead), functions/closures, and generics as the template equivalent (noting bounds are checked at definition, not instantiation)
+- [x] Each mapping-table topic has corresponding compiling example code under `src/` that the README references rather than duplicating
+- [x] `cargo test --workspace` (via `verify.sh`) passes with this crate included
+
+## Comments
+
+Implemented as 9 modules (`variables`, `ownership`, `operators`, `io_console`, `io_file`, `control_flow`, `types`, `functions_closures`, `generics`), each with its own `#[cfg(test)]` tests. 23 tests pass; `cargo check --workspace` and `./verify.sh` both clean.
+
+Code review (Standards + Spec axes): Standards found no hard violations, three low-severity judgement calls left as-is (justified by tutorial-code purpose). Spec found two README rows asserting behavior with no backing test — `std::fs::File`+`Read`/`Write` streaming (no manual close) and `move`-forced closure capture — both fixed by adding `write_in_chunks`/`read_via_stream` in `io_file.rs` and `make_adder` in `functions_closures.rs`, each with a test. Now 25 tests in this crate (26 workspace-wide); `./verify.sh` green. Done.
+
+**Post-hoc supplement:** user flagged that scope, lifetimes, and RAII-style drop timing weren't covered despite being part of "ownership/move/borrow." Added to `ownership.rs`: a `LoudDrop` type + test proving values drop at end of scope in reverse declaration order (the RAII parallel), and upgraded the existing "use after move" comment to a real `compile_fail` doctest. Added a new `lifetimes.rs` module: a `compile_fail` doctest for the classic dangling-reference case, an explicit-lifetime `longest` function, and a struct holding a borrowed reference (`Excerpt<'a>`). README gained a Lifetimes section and two new Ownership rows. 35 unit tests + 2 doc-tests now in this crate; `./verify.sh` green.
+
+Code review (Standards + Spec axes) on this supplement: Standards fixed `Excerpt::new`'s return type (`Excerpt<'a>` → `Self`) for consistency with the crate's other constructors. Spec found "variable scope" itself was never actually covered — only Drop timing was — and that a test (`struct_holding_a_reference_cannot_outlive_its_source`) was misleadingly named since nothing verified that claim. Fixed both: added block-scoping content to `variables.rs` (a `compile_fail` proving a block-scoped binding is inaccessible outside its block, plus a nested-shadowing function/test), and added a real `compile_fail` doctest on `Excerpt` proving it can't outlive its source (renaming the runtime test to match what it actually checks). Now 36 unit tests + 4 doc-tests; `./verify.sh` green.
+
+**Second post-hoc supplement:** user asked whether Rust has `static`/`inline`-alike modifiers. Added `const_and_static.rs` covering: `const` (compile-time value), module-level `static` (private = internal-linkage analog), function-local `static` (persists across calls, must be const-evaluable) plus `OnceLock` for the lazy-runtime-init case C++ handles via a hidden guard variable, associated `const`/associated function as the analogs of `static constexpr`/`static` class members, and `#[inline]` as a pure optimizer hint (no ODR-relaxation role, since Rust crates aren't assembled from textually-included headers). README gained a matching section. 42 unit tests + 4 doc-tests; `./verify.sh` green.
+
+Code review (Standards + Spec axes) on this supplement: Standards found `expensive_greeting`'s "computed once" claim was asserted but never actually tested (a re-running closure would've passed the same assertions, since it's deterministic) — fixed by adding a counter incremented inside the `OnceLock` closure and asserting it stays at 1 after 3 calls. Spec found "mutable static member variable shared across instances" was asserted in the README with zero backing code — fixed by adding `Widget`/`WIDGETS_CREATED`/`widgets_created()`, a dedicated type+static touched by no other test (to avoid the same cross-test shared-mutable-state race the panic-hook review caught earlier), with a test creating 3 widgets and asserting the count. 43 unit tests + 4 doc-tests; `./verify.sh` green.
+
+**Third post-hoc supplement:** user asked whether Rust has a macro feature. Added `macros.rs` covering: `macro_rules!` declarative macros (`square!` demonstrating hygienic single-atomic-unit expression capture vs. the classic `#define SQUARE(x) x*x` text-substitution bug; `sum!` demonstrating `$(...),*` repetition as the answer to C's `__VA_ARGS__`), a callout to the already-in-use `#[derive(thiserror::Error)]` for derive macros rather than re-teaching them, and `#[cfg(debug_assertions)]`/`#[cfg(not(debug_assertions))]` as the `#ifdef`/`#if` analog (portably testable since `cargo test` always builds in the dev/test profile). Hit and fixed an `unused_macros` warning on a plain `cargo build` (the macros are only used inside `#[cfg(test)]`) with `#[allow(unused_macros)]`. README gained a Macros section. 46 unit tests + 4 doc-tests; `./verify.sh` green.
+
+Code review (Standards + Spec axes): Spec found no issues (all three agreed topics backed by code/tests, no scope creep, no inaccuracies). Standards found the `#[cfg(debug_assertions)]` test hard-coded `"debug"`, which would silently fail under `cargo test --release` — fixed by checking against `cfg!(debug_assertions)` itself instead; verified passing under both dev and release profiles. Done.

@@ -1,0 +1,17 @@
+[workspace]
+resolver = "2"
+members = ["engine"]
+
+# This manifest plays double duty: it's the workspace root AND the `app`
+# package itself (a single Cargo.toml can define both a [workspace] and a
+# [package] table) — the same shape as a CMake project whose top-level
+# CMakeLists.txt builds the app directly while add_subdirectory()-ing a
+# library. Only `engine/` needs its own subdirectory; `app` doesn't.
+[package]
+name = "app"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+engine = { path = "engine" }

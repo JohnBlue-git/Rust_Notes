@@ -1,0 +1,10 @@
+[package]
+name = "ch05_networking"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+io-uring = "0.7"
+mio = { version = "1", features = ["net", "os-poll"] }
+tokio = { version = "1", features = ["rt", "macros", "net", "io-util"] }

@@ -1,0 +1,11 @@
+[package]
+name = "playground"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Empty [workspace] table makes this directory the root of its own
+# workspace, opting it out of the repo's top-level Cargo workspace.
+# That keeps scratch/experimental code here from ever being pulled into
+# `cargo build --workspace` / `cargo test --workspace` (what verify.sh runs).
+[workspace]

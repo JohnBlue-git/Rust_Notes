@@ -1,0 +1,12 @@
+[package]
+name = "ch02_build_and_packaging"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+anyhow = "1"
+
+[features]
+default = ["extra_greeting"]
+extra_greeting = []
