@@ -35,10 +35,6 @@ concurrency, concurrency before async, async before networking).
 | [`ch05_networking`](ch05_networking/README.md) | One TCP echo server built four ways: thread-per-connection, a hand-written `epoll`-style event loop (`mio`), `tokio` (the `boost::asio` equivalent), and raw `io_uring`. |
 | [`ch06_ffi`](ch06_ffi/README.md) | Calling C (`unsafe extern "C"`, `cc`, `bindgen`) and C++ (`cxx`, with C++ exceptions surfacing as `Result`). |
 
-[`ch00_pipeline_smoke_test`](ch00_pipeline_smoke_test/src/lib.rs) isn't a
-chapter. Its single trivial test just proves the Docker and Cargo pipeline
-is wired up.
-
 ## How to read a chapter
 
 1. **Start with the chapter's `README.md`.** Most sections have a mapping
@@ -100,7 +96,6 @@ do there can break `verify.sh`.
 
 ```
 .
-├── ch00_pipeline_smoke_test/
 ├── ch01_syntax_basics/     each chapter crate has:
 ├── ...                       README.md   the C++ -> Rust mapping and prose
 ├── ch06_ffi/                 src/        tested example code
