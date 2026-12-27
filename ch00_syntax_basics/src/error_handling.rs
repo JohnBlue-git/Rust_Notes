@@ -94,7 +94,7 @@ mod tests {
     fn anyhow_bubbles_up_an_io_error_with_context() {
         // No such file — the io::Error path.
         let path = std::env::temp_dir().join(format!(
-            "ch01_syntax_basics_error_handling_missing_{}.txt",
+            "ch00_syntax_basics_error_handling_missing_{}.txt",
             std::process::id()
         ));
 
@@ -105,7 +105,7 @@ mod tests {
     #[test]
     fn anyhow_bubbles_up_a_parse_error_with_context() {
         let path = std::env::temp_dir().join(format!(
-            "ch01_syntax_basics_error_handling_test_{}.txt",
+            "ch00_syntax_basics_error_handling_test_{}.txt",
             std::process::id()
         ));
 

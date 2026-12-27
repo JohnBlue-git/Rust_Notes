@@ -1,6 +1,10 @@
-# ch01 — Syntax Basics
+# ch00 — Syntax Basics
 
-Core Rust syntax, mapped against the C++ you already know. Each section below has a runnable, tested example in `src/` — this README points to it rather than repeating the code, so there's only one copy to keep correct.
+Core Rust syntax, mapped against the C++ you already know. Each section below
+has a runnable, tested example in `src/` — this README points to it rather
+than repeating the code, so there's only one copy to keep correct. The next
+chapter develops the OOP and functional patterns introduced by these building
+blocks.
 
 ## Variables, types, and default immutability
 

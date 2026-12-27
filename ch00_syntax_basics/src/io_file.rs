@@ -47,7 +47,7 @@ mod tests {
     #[test]
     fn write_then_read_round_trips() {
         let path = std::env::temp_dir().join(format!(
-            "ch01_syntax_basics_io_file_test_{}.txt",
+            "ch00_syntax_basics_io_file_test_{}.txt",
             std::process::id()
         ));
 
@@ -62,7 +62,7 @@ mod tests {
     #[test]
     fn streaming_write_then_read_round_trips_with_no_manual_close() {
         let path = std::env::temp_dir().join(format!(
-            "ch01_syntax_basics_io_file_stream_test_{}.txt",
+            "ch00_syntax_basics_io_file_stream_test_{}.txt",
             std::process::id()
         ));
 

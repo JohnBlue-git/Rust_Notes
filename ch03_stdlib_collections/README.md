@@ -17,7 +17,7 @@ See [`src/collections.rs`](src/collections.rs).
 | `std::unordered_set<T>` | `HashSet<T>` | Hashed set of unique values. |
 | `std::set<T>` | `BTreeSet<T>` | Set kept in sorted order. |
 | `std::deque<T>` | `VecDeque<T>` | Push/pop at both ends in O(1). |
-| `std::string` | `String` | Already introduced in `ch01_syntax_basics` as an owned type; here it's used the way a container is — appended to and split back apart (`string_join_then_split`). |
+| `std::string` | `String` | Already introduced in `ch00_syntax_basics` as an owned type; here it's used the way a container is — appended to and split back apart (`string_join_then_split`). |
 
 ## Iterator chaining
 

@@ -57,7 +57,7 @@ pub fn vecdeque_odds_front_evens_back(values: &[i32]) -> VecDeque<i32> {
 }
 
 /// `std::string` used as a growable text buffer — beyond the basic
-/// ownership story already covered in `ch01_syntax_basics`, this is the
+/// ownership story already covered in `ch00_syntax_basics`, this is the
 /// "operate on it like a collection" side: appending, then splitting
 /// back into owned pieces.
 pub fn string_join_then_split(words: &[&str]) -> Vec<String> {

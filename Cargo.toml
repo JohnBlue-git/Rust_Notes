@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["ch01_syntax_basics", "ch02_build_and_packaging", "ch03_stdlib_collections", "ch04_concurrency", "ch05_networking", "ch06_ffi"]
+members = ["ch00_syntax_basics", "ch01_oop_functional", "ch02_build_and_packaging", "ch03_stdlib_collections", "ch04_concurrency", "ch05_networking", "ch06_ffi"]
 
 # Profiles are workspace-wide, not per-member — a member crate's own
 # [profile.*] table is silently ignored (with a warning) once it joins a

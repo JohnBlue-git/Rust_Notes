@@ -28,6 +28,50 @@ that shared assertion helper.
 
 Reading `manual_event_loop.rs` next to `tokio_event_loop.rs` is the point: the manual version's `HashMap<Token, TcpStream>`, its `WouldBlock`-driven read loops, its explicit `poll.poll(&mut events, None)` call, and its one-reactor-per-core thread spawning are exactly what `tokio::spawn` + `.await` are doing for you in the async version — just made visible instead of hidden inside the runtime.
 
+## Inter-process communication (IPC)
+
+The TCP examples above can communicate across process boundaries, but TCP
+isn't the only IPC mechanism. **IPC** means communication between distinct
+processes; Rust channels and shared-memory concurrency primitives in
+[`ch04_concurrency`](../ch04_concurrency/README.md) coordinate threads/tasks
+within one process and are not IPC by themselves.
+
+Common choices include:
+
+| Mechanism | Rust standard-library entry point | Typical use |
+|---|---|---|
+| Child-process pipes | `std::process::Command`, `Stdio::piped`, `Child::stdin`/`stdout` | Parent/child streams |
+| Unix domain sockets | `std::os::unix::net::{UnixListener, UnixStream}` | Local bidirectional client/server communication |
+| TCP loopback | `std::net::{TcpListener, TcpStream}` | Local IPC using a network protocol |
+| Named pipes/FIFOs | Platform-specific APIs or a crate | Local streams with OS-specific semantics |
+| Shared memory | Platform-specific mapping plus synchronization | Large shared data where copying is undesirable |
+
+This chapter now includes a small, tested Unix-domain socket echo example in
+[`src/ipc.rs`](src/ipc.rs). It follows the same half-close pattern as the TCP
+tests, but uses a filesystem socket path and never opens a network port.
+Unix-domain sockets are platform-specific; the module is compiled only on
+Unix. For a parent/child exchange, `Command` can pipe the child's standard
+input and output. Named pipes and shared memory require platform-specific
+choices and synchronization, so they are not implemented in this chapter.
+
+For a finite parent/child exchange, the standard-library shape is:
+
+```rust
+use std::io::Write;
+use std::process::{Command, Stdio};
+
+let mut child = Command::new("worker")
+    .stdin(Stdio::piped())
+    .stdout(Stdio::piped())
+    .spawn()?;
+child.stdin.take().unwrap().write_all(b"request\n")?;
+let output = child.wait_with_output()?;
+```
+
+In production code, handle the absent pipe handles and child exit status
+explicitly. When streaming, close the child's stdin to signal end-of-input
+and drain stdout/stderr so a full pipe cannot block the child.
+
 ## Why the manual event loop looks like that
 
 `mio`'s `Poll`/`Events`/`Token` API is a thin, portable wrapper directly over `epoll_ctl`/`epoll_wait` on Linux (`kqueue` on BSD/macOS, IOCP on Windows) — the same OS-level readiness mechanism a C++ engineer reaches for directly, and the same one `boost::asio` itself picks between per platform. Registering the listener and each accepted connection with `Interest::READABLE`, then looping on `poll.poll(...)` and dispatching by `Token`, *is* what "hand-picking epoll" looks like in Rust. `tokio`'s reactor is built on this exact crate — the manual design above is what that reactor is doing on your behalf, one layer down.

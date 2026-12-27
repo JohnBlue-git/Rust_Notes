@@ -2,7 +2,7 @@
 //! (`anyhow = "1"`) — the direct analog of `find_package(...)` +
 //! `target_link_libraries(mytarget PRIVATE ...)`, minus the separate
 //! find-then-link steps. `anyhow` is already familiar from
-//! `ch01_syntax_basics`; the point here isn't a new crate to learn, it's
+//! `ch00_syntax_basics`; the point here isn't a new crate to learn, it's
 //! that *this* crate has its own real dependency declaration and usage,
 //! not just a pointer at another one.
 

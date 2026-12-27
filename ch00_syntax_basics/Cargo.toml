@@ -1,0 +1,9 @@
+[package]
+name = "ch00_syntax_basics"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+anyhow = "1"
+thiserror = "1"

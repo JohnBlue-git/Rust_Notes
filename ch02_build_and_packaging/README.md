@@ -79,7 +79,7 @@ It's the **directory** form specifically (`src/bin/example_cli/main.rs`, rather 
 
 ## Dependency declarations
 
-See [`src/utils/dependencies.rs`](src/utils/dependencies.rs) for this crate's own registry dependency (`anyhow`, already familiar from `ch01_syntax_basics` — the point here isn't a new crate, it's that this crate has its own real declaration+usage, not just a pointer at another one's).
+See [`src/utils/dependencies.rs`](src/utils/dependencies.rs) for this crate's own registry dependency (`anyhow`, already familiar from `ch00_syntax_basics` — the point here isn't a new crate, it's that this crate has its own real declaration+usage, not just a pointer at another one's).
 
 | C++ (CMake) | C++ (Meson) | Rust (Cargo) | Note |
 |---|---|---|---|
