@@ -4,7 +4,7 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** completed
 
 - [x] `ch03_stdlib_collections` crate added to the workspace members
 - [x] README contains a mapping table from `std::vector`/`map`/`unordered_map`/`set`/`deque`/`string` and common `<algorithm>` functions (`sort`, `find`, `transform`, `accumulate`, `for_each`) to their Rust equivalents

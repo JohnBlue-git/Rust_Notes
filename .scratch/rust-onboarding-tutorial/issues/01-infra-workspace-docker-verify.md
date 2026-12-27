@@ -4,7 +4,7 @@
 
 **Blocked by:** None — can start immediately
 
-**Status:** ready-for-agent
+**Status:** completed
 
 - [x] Repository is git-initialized with a `.gitignore` appropriate for a Rust workspace (`target/`, etc.)
 - [x] Root `Cargo.toml` declares a workspace, ready for topic crates to be added by later tickets (see note below on membership)

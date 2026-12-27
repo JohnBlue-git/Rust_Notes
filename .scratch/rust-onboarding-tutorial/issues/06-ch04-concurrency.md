@@ -4,7 +4,7 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** completed
 
 - [x] `ch04_concurrency` crate added to the workspace members
 - [x] README contains a mapping table: `std::thread`/`mutex`/`atomic`/`condition_variable`/`shared_mutex` → `std::thread`/`Mutex`/`atomic::*`/`Condvar`/`RwLock`, plus `Arc` for shared ownership across threads

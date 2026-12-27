@@ -1,6 +1,6 @@
 # Rust Onboarding Tutorial for C++ Engineers
 
-Status: ready-for-agent
+Status: completed
 
 ## Problem Statement
 

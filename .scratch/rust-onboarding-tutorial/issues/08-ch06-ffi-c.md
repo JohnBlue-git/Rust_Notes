@@ -4,7 +4,7 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** completed
 
 - [x] `ch06_ffi` crate added to the workspace members (shared with ticket 09 — see Comments)
 - [x] README explains the raw `unsafe extern "C"` mechanism for calling C functions and why it's unsafe

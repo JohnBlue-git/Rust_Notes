@@ -4,7 +4,7 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** completed
 
 - [x] `ch02_build_and_packaging` crate added to the workspace members
 - [x] README covers: Cargo binary vs. library targets, `Cargo.toml` dependency declarations (replacing `find_package`/`target_link_libraries`), `pub`/`pub(crate)`/private visibility mapped against CMake's PUBLIC/PRIVATE/INTERFACE link visibility, workspaces as the sub-project mechanism, and features/build profiles as the analog to CMake build types

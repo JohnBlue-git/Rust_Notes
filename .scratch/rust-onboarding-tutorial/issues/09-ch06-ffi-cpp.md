@@ -4,7 +4,7 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** completed
 
 - [x] `ch06_ffi` crate added to the workspace members (shared with ticket 08 — see Comments)
 - [x] README explains why raw FFI doesn't work well for C++ (no stable ABI, name mangling, classes/exceptions) and introduces `cxx` as the safe bridging tool

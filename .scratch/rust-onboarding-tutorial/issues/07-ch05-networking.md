@@ -4,7 +4,7 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** completed
 
 - [x] `ch05_networking` crate added to the workspace members
 - [x] README shows a brief blocking `std::net` example as a baseline

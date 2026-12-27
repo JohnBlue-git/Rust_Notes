@@ -4,7 +4,7 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** completed
 
 - [x] `ch01_syntax_basics` crate added to the workspace members
 - [x] README contains C++→Rust mapping tables for: variables/types and default immutability, ownership/move/borrow ("copy or reference"), operators, console I/O, file I/O, control flow (`if`/`else`, `match` for `switch`, `loop`/`while`/`for`), `enum`/`struct`+`impl`/`mod` (with a note that Rust has no class inheritance — traits and composition instead), functions/closures, and generics as the template equivalent (noting bounds are checked at definition, not instantiation)

@@ -4,7 +4,7 @@
 
 **Blocked by:** 02
 
-**Status:** ready-for-agent
+**Status:** completed
 
 - [x] README gains a mapping-table section for `try`/`catch`/exceptions → `Result`/`Option`/`panic!`/`catch_unwind`
 - [x] Example code demonstrates the `?` operator propagating an error up the call stack
