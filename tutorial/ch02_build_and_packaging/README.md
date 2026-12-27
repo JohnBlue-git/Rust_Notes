@@ -43,7 +43,7 @@ Which kind a given directory *can* be isn't a free choice — it's decided by wh
 
 ```
 error: multiple workspace roots found in the same workspace:
-  /workspace/ch02_build_and_packaging
+  /workspace/tutorial/ch02_build_and_packaging
   /workspace
 ```
 

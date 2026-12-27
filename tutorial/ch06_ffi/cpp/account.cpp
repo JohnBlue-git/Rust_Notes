@@ -1,4 +1,4 @@
-#include "ch06_ffi/cpp/account.h"
+#include "account.h"
 
 #include <stdexcept>
 #include <string>

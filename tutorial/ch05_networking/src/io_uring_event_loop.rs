@@ -25,7 +25,7 @@
 //! complexity scoped to the completion-based model itself.
 //!
 //! Requires this repo's custom seccomp profile
-//! ([`docker/seccomp-allow-io-uring.json`](../../docker/seccomp-allow-io-uring.json)) —
+//! ([`docker/seccomp-allow-io-uring.json`](../../../docker/seccomp-allow-io-uring.json)) —
 //! Docker's own default profile blocks the `io_uring_*` syscalls
 //! outright, and even with that fixed here, `io_uring` can still be
 //! unavailable on another host entirely (disabled by kernel policy, a

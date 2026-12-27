@@ -28,13 +28,13 @@ concurrency, concurrency before async, async before networking).
 
 | Chapter | What it covers |
 |---|---|
-| [`ch00_syntax_basics`](ch00_syntax_basics/README.md) | Variables and default immutability, ownership and borrowing, lifetimes, `const`/`static`, operators, console and file I/O, control flow, functions, generics, macros, and error handling. |
-| [`ch01_oop_functional`](ch01_oop_functional/README.md) | Rust's struct/trait/composition approach to OOP, plus closures, iterators, and functional transformations, compared with C++. |
-| [`ch02_build_and_packaging`](ch02_build_and_packaging/README.md) | Cargo compared with CMake and Meson: binary and library targets, dependencies, `pub` visibility vs. `PUBLIC`/`PRIVATE`, workspaces as sub-projects, features and build profiles. |
-| [`ch03_stdlib_collections`](ch03_stdlib_collections/README.md) | STL containers and `<algorithm>` mapped to Rust collections, iterator chains, and `.iter()` vs. `.into_iter()` vs. `.iter_mut()`. |
-| [`ch04_concurrency`](ch04_concurrency/README.md) | `std::thread`, `Mutex`, atomics, `Condvar`, `RwLock`, and `Arc`, then `async`/`.await` compared with C++20 coroutines. |
-| [`ch05_networking`](ch05_networking/README.md) | One TCP echo server built four ways: thread-per-connection, a hand-written `epoll`-style event loop (`mio`), `tokio` (the `boost::asio` equivalent), and raw `io_uring`. |
-| [`ch06_ffi`](ch06_ffi/README.md) | Calling C (`unsafe extern "C"`, `cc`, `bindgen`) and C++ (`cxx`, with C++ exceptions surfacing as `Result`). |
+| [`ch00_syntax_basics`](tutorial/ch00_syntax_basics/README.md) | Variables and default immutability, ownership and borrowing, lifetimes, `const`/`static`, operators, console and file I/O, control flow, functions, generics, macros, and error handling. |
+| [`ch01_oop_functional`](tutorial/ch01_oop_functional/README.md) | Rust's struct/trait/composition approach to OOP, plus closures, iterators, and functional transformations, compared with C++. |
+| [`ch02_build_and_packaging`](tutorial/ch02_build_and_packaging/README.md) | Cargo compared with CMake and Meson: binary and library targets, dependencies, `pub` visibility vs. `PUBLIC`/`PRIVATE`, workspaces as sub-projects, features and build profiles. |
+| [`ch03_stdlib_collections`](tutorial/ch03_stdlib_collections/README.md) | STL containers and `<algorithm>` mapped to Rust collections, iterator chains, and `.iter()` vs. `.into_iter()` vs. `.iter_mut()`. |
+| [`ch04_concurrency`](tutorial/ch04_concurrency/README.md) | `std::thread`, `Mutex`, atomics, `Condvar`, `RwLock`, and `Arc`, then `async`/`.await` compared with C++20 coroutines. |
+| [`ch05_networking`](tutorial/ch05_networking/README.md) | One TCP echo server built four ways: thread-per-connection, a hand-written `epoll`-style event loop (`mio`), `tokio` (the `boost::asio` equivalent), and raw `io_uring`. |
+| [`ch06_ffi`](tutorial/ch06_ffi/README.md) | Calling C (`unsafe extern "C"`, `cc`, `bindgen`) and C++ (`cxx`, with C++ exceptions surfacing as `Result`). |
 
 ## How to read a chapter
 
@@ -62,8 +62,8 @@ All commands run from the repo root.
 | Command | What it does |
 |---|---|
 | `./docker/verify.sh` | Builds and tests every chapter (`cargo build --workspace && cargo test --workspace`). This is the one command that proves the whole tutorial works. |
-| `./docker/run.sh test ch00_syntax_basics/src/ownership.rs` | Runs only that file's unit tests, inside the crate that owns it. |
-| `./docker/run.sh test ch00_syntax_basics/src/lib.rs` | Runs every test in that one chapter, including its `compile_fail` doctests. Pointing at a crate's `lib.rs` (or any file outside `src/`) selects the whole crate. |
+| `./docker/run.sh test tutorial/ch00_syntax_basics/src/ownership.rs` | Runs only that file's unit tests, inside the crate that owns it. |
+| `./docker/run.sh test tutorial/ch00_syntax_basics/src/lib.rs` | Runs every test in that one chapter, including its `compile_fail` doctests. Pointing at a crate's `lib.rs` (or any file outside `src/`) selects the whole crate. |
 | `./docker/run.sh` | Runs the [`playground`](playground/README.md) crate (`cargo run`). Edit `playground/src/main.rs`, then run it again. It can use any dependencies you add to its own `Cargo.toml`. |
 | `./docker/run.sh run path/to/file.rs` | Compiles and runs one standalone `.rs` file that has a `fn main`, using `rustc` directly (standard library only, no dependencies). The file must be inside the repo. |
 
@@ -97,10 +97,11 @@ do there can break `verify.sh`.
 
 ```
 .
-├── ch00_syntax_basics/     each chapter crate has:
-├── ch01_oop_functional/      README.md   C++ -> Rust OOP/functional mapping
-├── ...                       README.md   the C++ -> Rust mapping and prose
-├── ch06_ffi/                 src/        tested example code
+├── tutorial/
+│   ├── ch00_syntax_basics/     each chapter crate has:
+│   ├── ch01_oop_functional/      README.md   C++ -> Rust OOP/functional mapping
+│   ├── ...                       src/        tested example code
+│   └── ch06_ffi/
 |
 ├── Cargo.toml              workspace: lists every chapter crate
 ├── playground/             scratch crate, outside the workspace
@@ -117,9 +118,9 @@ do there can break `verify.sh`.
 
 A few chapters have extra directories:
 
-- `ch02_build_and_packaging/independent_workspace/` is a nested workspace
+- `tutorial/ch02_build_and_packaging/independent_workspace/` is a nested workspace
   example.
-- `ch06_ffi/c/` and `ch06_ffi/cpp/` hold the C and C++ sources that
+- `tutorial/ch06_ffi/c/` and `tutorial/ch06_ffi/cpp/` hold the C and C++ sources that
   `build.rs` compiles.
 
 ## Troubleshooting
@@ -129,4 +130,4 @@ A few chapters have extra directories:
 | `permission denied while trying to connect to the Docker daemon socket` | Your user can't run Docker without `sudo`. Add yourself to the `docker` group (`sudo usermod -aG docker $USER`), then log out and back in. |
 | `cannot attach stdin to a TTY-enabled container because stdin is not a terminal` | `run.sh` needs an interactive terminal. In CI or other scripts, use `verify.sh`, which doesn't. |
 | `error: ... is outside the repo ... it must be reachable through the bind mount` | `run.sh` can only see files inside this repo. Move the file into it (for example, into `playground/`). |
-| `ch05_networking`'s `io_uring` tests fail with `failed to create an io_uring instance ... Operation not permitted`, plus a connection-reset or connection-refused error from the test client | The container is missing this repo's seccomp profile (the scripts always pass it, but a hand-written `docker run` won't), or the host itself blocks `io_uring` (kernel policy, a hardened sandbox, some CI runners). This is the one example not guaranteed to run everywhere. See [`ch05_networking/README.md`](ch05_networking/README.md). |
+| `ch05_networking`'s `io_uring` tests fail with `failed to create an io_uring instance ... Operation not permitted`, plus a connection-reset or connection-refused error from the test client | The container is missing this repo's seccomp profile (the scripts always pass it, but a hand-written `docker run` won't), or the host itself blocks `io_uring` (kernel policy, a hardened sandbox, some CI runners). This is the one example not guaranteed to run everywhere. See [`ch05_networking/README.md`](tutorial/ch05_networking/README.md). |

@@ -18,7 +18,7 @@ Builds the toolchain image (cached after the first run; only rebuilds if `Docker
 ./docker/run.sh test path/to/file.rs   run the tests in that file's module, inside whichever crate owns it
 ```
 
-`test` walks up from the given file to find its owning crate (nearest `Cargo.toml`), derives the module path from the file's location under that crate's `src/`, and runs `cargo test <module>` scoped to just that module — e.g. `./docker/run.sh test ch00_syntax_basics/src/control_flow.rs` runs only `control_flow`'s tests, not the whole crate's.
+`test` walks up from the given file to find its owning crate (nearest `Cargo.toml`), derives the module path from the file's location under that crate's `src/`, and runs `cargo test <module>` scoped to just that module — e.g. `./docker/run.sh test tutorial/ch00_syntax_basics/src/control_flow.rs` runs only `control_flow`'s tests, not the whole crate's.
 
 Both scripts run the container as your host UID/GID, so build artifacts never end up root-owned, and both print every command they run (with variables expanded) before executing it.
 

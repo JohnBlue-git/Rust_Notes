@@ -50,5 +50,5 @@ manual indexing. Neither requires building a deep hierarchy: Rust code
 commonly uses plain structs, enums, free functions, and small traits together.
 
 Run this chapter's tests with
-`./docker/run.sh test ch01_oop_functional/src/lib.rs`; run the full tutorial
+`./docker/run.sh test tutorial/ch01_oop_functional/src/lib.rs`; run the full tutorial
 with `./docker/verify.sh`.

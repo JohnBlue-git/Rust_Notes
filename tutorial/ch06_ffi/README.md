@@ -264,7 +264,8 @@ bridges from existing headers, look at `autocxx`, which is built on
 ## The include path convention
 
 `include!("ch06_ffi/cpp/account.h")` in the bridge, and
-`#include "ch06_ffi/cpp/account.h"` in `account.cpp`, are both relative to
+`#include "account.h"` in `account.cpp`, are resolved at the crate and
+source-file boundaries respectively.
 the crate, prefixed by the crate's own name. `cxx_build` puts the crate on
 the C++ include path under that name, so the same path works from Rust and
 from C++.
